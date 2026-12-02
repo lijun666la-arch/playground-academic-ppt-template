@@ -1,0 +1,27 @@
+{
+  "case_id": "SYN-RUNOFF-EDIT",
+  "slide_count": 3,
+  "pages": [
+    {
+      "layout": [0, 5],
+      "seconds": 15,
+      "claim": "Runoff depended on the tray surface in the simulated rain trial.",
+      "sources": ["fictional-source.md §1 and §3 Table 1"]
+    },
+    {
+      "layout": [0, 5],
+      "seconds": 30,
+      "claim": "Mulch had the lowest runoff in the single tray trial.",
+      "sources": ["fictional-source.md §2 and §3 Table 1"]
+    },
+    {
+      "layout": [0, 5],
+      "seconds": 15,
+      "claim": "This experiment did not estimate field performance.",
+      "sources": ["fictional-source.md §4"],
+      "replacements": [
+        {"shape_id": 2, "old": "The result applies to this setup", "new": "Field performance remains unknown"}
+      ]
+    }
+  ]
+}

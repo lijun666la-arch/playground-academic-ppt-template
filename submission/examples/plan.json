@@ -1,0 +1,52 @@
+{
+  "case_id": "SYN-RUNOFF",
+  "slide_count": 3,
+  "pages": [
+    {
+      "layout": [0, 5],
+      "claim": "Runoff depended on the tray surface in the simulated rain trial.",
+      "sources": ["fictional-source.md §1 and §3 Table 1"],
+      "seconds": 15,
+      "notes": "Introduce the question and clarify that the study is a fictional classroom exercise.",
+      "text": [
+        {"placeholder": 0, "pt": 34, "lines": ["Runoff after simulated rain"]},
+        {"box": [0.55, 1.85, 8.9, 1.0], "pt": 23, "lines": ["A tray experiment comparing bare soil, gravel and mulch"]}
+      ]
+    },
+    {
+      "layout": [0, 5],
+      "claim": "Mulch had the lowest runoff in the single tray trial.",
+      "sources": ["fictional-source.md §2", "fictional-source.md §3 Table 1"],
+      "seconds": 30,
+      "notes": "All three trays received 30 mm of water. The vertical axis shows runoff in equivalent depth. Bare soil, gravel and mulch yielded 18, 11 and 7 mm respectively.",
+      "text": [
+        {"placeholder": 0, "pt": 31, "lines": ["Mulch had the lowest runoff"]},
+        {"box": [0.55, 6.34, 8.7, 0.55], "pt": 15, "lines": ["Source: fictional study, Table 1. Each tray received 30 mm of rain."]}
+      ],
+      "visuals": [
+        {
+          "kind": "chart",
+          "type": "column",
+          "box": [0.55, 2.18, 8.9, 3.8],
+          "categories": ["Bare soil", "Gravel", "Mulch"],
+          "series": [{"name": "Runoff", "values": [18, 11, 7]}],
+          "axis": "Runoff depth (mm)",
+          "minimum": 0,
+          "source": "fictional-source.md §3 Table 1"
+        }
+      ]
+    },
+    {
+      "layout": [0, 5],
+      "claim": "The trial describes this setup only.",
+      "sources": ["fictional-source.md §4"],
+      "seconds": 15,
+      "notes": "Explain that one run per surface provides no estimate of variability. Close by proposing replicated runs before extrapolating.",
+      "uncertainty": ["Between-trial variability and field performance are unknown."],
+      "text": [
+        {"placeholder": 0, "pt": 31, "lines": ["The result applies to this setup"]},
+        {"box": [0.55, 1.9, 8.85, 1.6], "pt": 23, "lines": ["Each surface was tested once.", "The trial did not estimate variability or field performance."]}
+      ]
+    }
+  ]
+}
