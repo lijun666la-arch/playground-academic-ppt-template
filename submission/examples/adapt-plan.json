@@ -35,7 +35,41 @@
         "required_roles": [
           "title"
         ],
-        "preserve_notes": true
+        "preserve_notes": true,
+        "require_evidence": true,
+        "evidence": [
+          {
+            "shape": 3,
+            "kind": "text",
+            "match": "contains",
+            "expected": "30 mm",
+            "source": "fictional-source.md §2"
+          },
+          {
+            "shape": 3,
+            "kind": "text",
+            "match": "contains",
+            "expected": "Table 1",
+            "source": "fictional-source.md §3 Table 1"
+          },
+          {
+            "shape": 4,
+            "kind": "chart_series",
+            "series": "Runoff",
+            "expected": [
+              18,
+              11,
+              7
+            ],
+            "source": "fictional-source.md §3 Table 1"
+          },
+          {
+            "shape": 4,
+            "kind": "chart_value_axis",
+            "expected": "Runoff depth (mm)",
+            "source": "fictional-source.md §2–3"
+          }
+        ]
       }
     },
     {

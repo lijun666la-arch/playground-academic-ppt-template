@@ -5,6 +5,7 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
+from check_evidence import check_slide
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE, PP_PLACEHOLDER
 from pptx.oxml.ns import qn
@@ -136,6 +137,7 @@ def audit(deck_path, plan_path, render_path, starting_path):
             "role_shapes": {role: shape.shape_id for role, shape in roles.items() if shape is not None},
             "pictures": pictures, "explicit_fonts": sorted(faces), "editable_text_bytes": text_bytes,
             "notes_present": bool(actual_notes), "visual_review": "pending",
+            "evidence": check_slide(slide, qa, number, issue),
         })
 
     for (group, role), entries in groups.items():

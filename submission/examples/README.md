@@ -27,3 +27,9 @@ python scripts/audit.py "$demo/adapted.pptx" --plan examples/adapt-plan.json --s
 ```
 
 The audit verifies the deck and preview hashes and page count, checks planned or protected notes, compares grouped page geometry, and reports whether an export font inventory is available. Its visual review status starts at `pending`. Open the PNGs and record observed page-level results. To exercise the integrity check, pass the new-deck render report alongside the adapted deck. Expect an `export_deck_hash_mismatch` finding.
+
+## v1.2 evidence and delivery checks
+
+The second page specifies checks for the source caption, figure reference, native chart values and value-axis units. Auditing a changed slide reports the shape, locator, expected and observed values. See [delivery validation](../references/delivery.md) for the candidate and visual-review contract.
+
+After generating and rendering the example above, run `python examples/regression.py "$demo"` to exercise the gate on the fictional deck. It runs the passing interface and injects a wrong unit, a wrong figure reference, mismatched notes, an unrelated render, a missing required file and stale review evidence. The regression harness uses simulated review attestations solely to test the interface. Inspect real presentations manually.

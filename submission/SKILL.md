@@ -3,12 +3,12 @@ name: academic-ppt-template
 description: Build or adapt editable academic PowerPoint decks from research materials and a supplied template, with verified native inheritance, page-level evidence and rendered review.
 ---
 
-# Academic PowerPoint · v1.1
+# Academic PowerPoint · v1.2
 
 ## Read and plan
 
 1. Read the actual `/input/case.json`, task instructions, work order and source materials. Inventory the target template, starting deck if supplied, available fonts and render tools. Record audience, language, duration, exact page count and order, protected content, required visuals and output keys/types. Use `/app/work` for planning. Initialize a truthful `/app/output/result.json` with `case_id` and the contract's fields.
-2. Use [evidence and speaking order](references/evidence.md) to write the page-level claim, locators, uncertainty and notes into one `plan.json`. Inspect both decks with `python scripts/deck.py inspect FILE.pptx` when applicable. Use the following references to complete or revise the same plan. Keep source files read-only.
+2. Use [evidence and speaking order](references/evidence.md) to write the page-level claim, locators, uncertainty and notes into one `plan.json`. Inspect both decks with `python scripts/deck.py inspect FILE.pptx` when applicable. Use the following references to complete or revise the same plan. Use [source-to-slide checks](references/delivery.md) for pages carrying consequential quantities, units, figure references or scientific qualifiers. Keep source files read-only.
 
 | Reference | Trigger | Hand-off |
 |---|---|---|
@@ -25,8 +25,8 @@ description: Build or adapt editable academic PowerPoint decks from research mat
 - Run `python scripts/render.py OUTPUT.pptx --slides N --out RENDER_DIR`, then `python scripts/audit.py OUTPUT.pptx --plan PLAN.json --render RENDER_DIR/render.json --out AUDIT.json`. For preservation checks include `--starting START.pptx`. If export fails, run the structural audit without `--render`. Read the build warnings and audit findings, then inspect every rendered page.
 - On a reported or observed defect, record the page, element, observed result and issue. Return to the reference that owns the issue, update the plan, regenerate and recheck. Prioritize protected content, incorrect evidence, broken inheritance and missing visuals over styling polish. If an issue persists after a materially different repair, try another allowed layout or leave an explicit exception. Preserve exact case constraints and report only checks actually performed.
 
-## Deliver
+## Validate and deliver
 
-Populate the original result contract with its keys and types. Put the final editable PPTX, requested export/preview, page-level evidence, change and review records in `/app/output`. Verify that paths resolve and hashes match the files reviewed. Record evidence and scientific uncertainty separately from operational outcomes. Apply the case's success value only after checks pass, and list unresolved issues with the affected pages. Keep intermediate data under `/app/work`.
+Write a candidate that follows the original result contract and types. Keep this candidate in `/app/work`, then use `scripts/deliver.py` as described in [delivery validation](references/delivery.md). The gate reruns audit on the saved PPTX, checks required paths, verifies export integrity and requires the review records for the actual previews. Do not publish a successful candidate when the gate blocks it. Preserve independently verified artifacts, and keep or update the truthful partial result if the defect cannot be resolved. When the task explicitly permits a different delivery mode, record the applicable contract and its alternate verification.
 
-See the [fictional example](examples/README.md) for a reproducible generation and adjustment workflow. Evaluation cases are loaded at runtime.
+See the [fictional example](examples/README.md) for generation and regression commands. Evaluation cases are loaded at runtime.
