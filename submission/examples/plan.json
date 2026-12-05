@@ -141,7 +141,20 @@
             "kind": "chart_value_axis",
             "expected": "Runoff depth (mm)",
             "source": "fictional-source.md §2–3"
+          },
+          {
+            "shape": 4,
+            "kind": "chart_categories",
+            "expected": [
+              "Bare soil",
+              "Gravel",
+              "Mulch"
+            ],
+            "source": "fictional-source.md §3 Table 1"
           }
+        ],
+        "pdf_anchors": [
+          "Runoff depth (mm)"
         ]
       }
     },

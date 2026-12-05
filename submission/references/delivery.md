@@ -39,3 +39,5 @@ A review record looks like this (insert the actual SHA-256 values):
 ```
 
 When required checks fail, the gate exits 2 and does not publish the candidate. Rebuild or re-export as warranted, preserve the verified artifacts, and report exact deficiencies if the attempt remains partial. Missing optional font-inventory tooling, geometry drift and suspected aspect-ratio issues remain review findings. The gate requires observations tied to the current export, and the Agent is responsible for producing honest review observations.
+
+For a single native chart plot with a flat category axis, use `chart_categories` and an ordered `expected` list of labels to verify category order independently of `chart_series`. For multi-plot, hierarchical or noncategorical charts compare the correct native data and rendered series/legend binding explicitly. Include a short `text` check for any qualifier whose absence would change the scientific meaning. Check critical rendered values, units and labels with `qa.pdf_anchors`. The [render checks](render.md#recover-missing-text-in-the-pdf) are in addition to checks on the editable deck.

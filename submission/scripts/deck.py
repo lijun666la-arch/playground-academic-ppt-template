@@ -140,9 +140,25 @@ def layout_for(template, page):
     return template.slide_masters[master_index].slide_layouts[layout_index]
 
 
+def resize_canvas(deck, template, pages, mode):
+    if mode != "explicit":
+        raise ValueError("starting deck and template sizes differ; use an explicit placement plan")
+    for number, (slide, page) in enumerate(zip(deck.slides, pages), 1):
+        for shape in slide.shapes:
+            moves = page.get("move", {})
+            keep = page.get("keep_geometry", [])
+            idx = shape.placeholder_format.idx if shape.is_placeholder else None
+            inherits = idx is not None and idx in page.get("inherit_geometry", [])
+            choices = sum((str(shape.shape_id) in moves, shape.shape_id in keep, inherits))
+            if choices != 1:
+                raise ValueError(
+                    f"slide {number} shape {shape.shape_id}: write one canvas decision "
+                    "(move, keep_geometry, or inherit_geometry)"
+                )
+    deck.slide_width, deck.slide_height = template.slide_width, template.slide_height
+
+
 def rebind(deck, template, pages, selected):
-    if (deck.slide_width, deck.slide_height) != (template.slide_width, template.slide_height):
-        raise ValueError("starting deck and template sizes differ; create a reviewed rebuild plan")
     old_masters = list(deck.part._element.sldMasterIdLst)
     imported = import_masters(template, deck)
     for slide, page, layout in zip(deck.slides, pages, selected):
@@ -333,12 +349,16 @@ def build(template_path, plan_path, output, starting):
     selected = [layout_for(template, page) for page in pages]
     expected = [inherited_hashes(layout) for layout in selected]
     retargeted = False
+    resized = False
     if starting:
         deck = Presentation(starting)
         if len(deck.slides) != len(pages):
             raise ValueError("starting deck and plan slide counts differ")
         actual = [inherited_hashes(s.slide_layout) for s in deck.slides]
-        if expected != actual:
+        resized = (deck.slide_width, deck.slide_height) != (template.slide_width, template.slide_height)
+        if resized:
+            resize_canvas(deck, template, pages, plan.get("canvas_mode"))
+        if resized or expected != actual:
             deck = rebind(deck, template, pages, selected)
             retargeted = True
     else:
@@ -364,6 +384,8 @@ def build(template_path, plan_path, output, starting):
                 "inherit_geometry": page.get("inherit_geometry", []),
                 "keep_local_placeholders": page.get("keep_local_placeholders", []),
             })
+        if resized:
+            changes.append({"action": "adapt_canvas", "keep_geometry": page.get("keep_geometry", [])})
         if page.get("inherit_background"):
             content = slide._element.find(qn("p:cSld"))
             background = content.find(qn("p:bg"))
@@ -412,6 +434,15 @@ def build(template_path, plan_path, output, starting):
         if seconds is not None and (not isinstance(seconds, (int, float)) or not math.isfinite(seconds) or seconds <= 0):
             raise ValueError(f"slide {i}: seconds must be positive")
         warnings.extend(audit_geometry(slide.shapes, deck.slide_width, deck.slide_height, set(edited)))
+        if resized:
+            outside = [
+                finding for finding in audit_geometry(
+                    slide.shapes, deck.slide_width, deck.slide_height,
+                    {shape.shape_id for shape in slide.shapes},
+                ) if finding["code"] in ("outside_canvas", "unresolved_geometry")
+            ]
+            if outside:
+                raise ValueError(f"slide {i}: geometry does not fit the target canvas: {outside}")
         report.append({
             "slide": i, "claim": page["claim"], "sources": page["sources"],
             "layout": slide.slide_layout.name, "layout_index": page["layout"],
@@ -428,6 +459,8 @@ def build(template_path, plan_path, output, starting):
         actual = [inherited_hashes(s.slide_layout) for s in reopened.slides]
         if expected != actual or len(reopened.slides) != len(pages):
             raise ValueError("reopened presentation does not match the target layout/master/theme chain")
+        if (reopened.slide_width, reopened.slide_height) != (deck.slide_width, deck.slide_height):
+            raise ValueError("reopened presentation changed canvas dimensions")
         for entry, slide in zip(report, reopened.slides):
             if entry["notes_written"]:
                 frame = slide.notes_slide.notes_text_frame
@@ -438,6 +471,7 @@ def build(template_path, plan_path, output, starting):
     return {
         "case_id": plan.get("case_id"),
         "slide_count": len(report),
+        "canvas_inches": [deck.slide_width / EMU, deck.slide_height / EMU],
         "duration_seconds": sum(timed) if len(timed) == len(report) else None,
         "template_sha256": digest(template_path.read_bytes()),
         "starting_deck_sha256": digest(starting.read_bytes()) if starting else None,

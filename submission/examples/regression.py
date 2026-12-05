@@ -53,7 +53,7 @@ def exercise(demo, tests):
     caption = objects[3]
     caption.text = caption.text.replace("30 mm", "30 cm").replace("Table 1", "Table 2")
     data = CategoryChartData()
-    data.categories = ["Bare soil", "Gravel", "Mulch"]
+    data.categories = ["Gravel", "Bare soil", "Mulch"]
     data.add_series("Runoff", [18, 11, 17])
     objects[4].chart.replace_data(data)
     objects[4].chart.value_axis.axis_title.text_frame.text = "Runoff depth (cm)"
@@ -72,7 +72,7 @@ def exercise(demo, tests):
                 "missing_delivery_file", "review_page_unverified"} <= codes
         assert {(item["page"], item["shape"]) for item in failures
                 if item["code"] == "evidence_mismatch"} == {(2, 3), (2, 4)}
-        assert any(item.get("kind") == "chart_series" for item in failures)
+        assert {"chart_series", "chart_categories"} <= {item.get("kind") for item in failures}
         print("PASS: expected blockers identified:", ", ".join(sorted(codes)))
     finally:
         broken.unlink()

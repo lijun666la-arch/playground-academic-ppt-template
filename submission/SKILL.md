@@ -3,7 +3,7 @@ name: academic-ppt-template
 description: Build or adapt editable academic PowerPoint decks from research materials and a supplied template, with verified native inheritance, page-level evidence and rendered review.
 ---
 
-# Academic PowerPoint · v1.2
+# Academic PowerPoint · v1.3
 
 ## Read and plan
 
@@ -22,7 +22,7 @@ description: Build or adapt editable academic PowerPoint decks from research mat
 ## Build, find issues and repair
 
 - Run `python scripts/deck.py build --template TEMPLATE.pptx --plan PLAN.json --output OUTPUT.pptx --report BUILD.json`. Add `--starting START.pptx` for a preserving edit or compatible rebind. Keep the first usable independent artifacts. Follow the work order and document any required rebuild or limits.
-- Run `python scripts/render.py OUTPUT.pptx --slides N --out RENDER_DIR`, then `python scripts/audit.py OUTPUT.pptx --plan PLAN.json --render RENDER_DIR/render.json --out AUDIT.json`. For preservation checks include `--starting START.pptx`. If export fails, run the structural audit without `--render`. Read the build warnings and audit findings, then inspect every rendered page.
+- Run `python scripts/render.py OUTPUT.pptx --slides N --out RENDER_DIR`, then `python scripts/audit.py OUTPUT.pptx --plan PLAN.json --render RENDER_DIR/render.json --out AUDIT.json`. For preservation checks include `--starting START.pptx`. Different canvas sizes require an [explicit placement plan](references/template.md#preserve-objects-when-the-canvas-changes). If export fails, run the structural audit without `--render`. Read the build warnings and audit findings, then inspect every rendered page. For missing PDF text, use the probe and repair paths in [render recovery](references/render.md) before final review.
 - On a reported or observed defect, record the page, element, observed result and issue. Return to the reference that owns the issue, update the plan, regenerate and recheck. Prioritize protected content, incorrect evidence, broken inheritance and missing visuals over styling polish. If an issue persists after a materially different repair, try another allowed layout or leave an explicit exception. Preserve exact case constraints and report only checks actually performed.
 
 ## Validate and deliver

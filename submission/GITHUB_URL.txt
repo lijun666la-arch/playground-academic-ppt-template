@@ -1,2 +1,2 @@
-https://github.com/lijun666la-arch/playground-academic-ppt-template/tree/v1.2/submission
+https://github.com/lijun666la-arch/playground-academic-ppt-template/tree/v1.3/submission
 SKILL.md

@@ -40,6 +40,10 @@ def observed_value(shape, check):
         series = [s for s in shape.chart.series if s.name == check["series"]]
         if len(series) == 1:
             return list(series[0].values)
+    if kind == "chart_categories" and shape.has_chart:
+        plots = shape.chart.plots
+        if len(plots) == 1 and plots[0].categories.depth == 1:
+            return [category.label for category in plots[0].categories]
     if kind == "chart_value_axis" and shape.has_chart:
         try:
             axis = shape.chart.value_axis
@@ -56,6 +60,8 @@ def valid_check(check):
     if not check["source"].strip() or type(check.get("shape")) is not int:
         return False
     kind, expected = check.get("kind"), check.get("expected")
+    if kind == "chart_categories":
+        return isinstance(expected, list) and bool(expected) and all(isinstance(v, str) for v in expected)
     if kind == "chart_series":
         return (
             isinstance(check.get("series"), str) and isinstance(expected, list) and bool(expected)
@@ -90,6 +96,8 @@ def check_slide(slide, qa, number, issue):
         target = check["expected"]
         if isinstance(actual, str):
             passed = match_text(actual, target, check.get("match", "exact"))
+        elif check["kind"] == "chart_categories" and actual is not None:
+            passed = list(map(normalized, actual)) == list(map(normalized, target))
         else:
             passed = actual is not None and actual == target
         result = {
