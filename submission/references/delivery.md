@@ -9,9 +9,10 @@ During planning, use the actual cited paper/table to record expected values **be
 | `text` | `expected`, optional `match: contains` | Case-sensitive text after whitespace and Unicode composition normalization. Default is exact. Use a meaningful fragment for a value plus unit, figure reference or qualifier. |
 | `table_cell` | zero-based `row`, `column`, `expected`, optional `match: contains` | Contents of the specified native table cell. |
 | `chart_series` | `series`, ordered numeric list `expected` | Ordered stored values of the uniquely named native series. Preserve null entries where expected. |
+| `chart_categories` | ordered list of labels `expected` | Category labels read from a single native chart plot with a flat category axis. Compare the source order alongside the series values. |
 | `chart_value_axis` | `expected`, optional `match: contains` | Text of the native value-axis title. |
 
-Every entry has `shape` (an integer ID), `kind` and a nonempty `source` locator. Use exact checks for series or label values. For charts additionally verify category labels/order, axis scale, and any uncertainty marks visually against the original. For a raster figure, externally linked visual, formula glyph or qualitative interpretation the reviewer must compare the actual rendered page with the cited material. Record those observations with precise locators. A passing check shows that the saved object matches a source-checked expectation. It does not verify that the expectation was extracted correctly or that every fact was covered.
+Every entry has `shape` (an integer ID), `kind` and a nonempty `source` locator. Use exact checks for series or label values. For charts with a supported flat category axis, check the ordered source categories separately from numeric values. For multi-plot, hierarchical or noncategorical charts, verify binding in the native chart and rendered view. Verify axis scale and uncertainty marks visually against the original. For a raster figure, externally linked visual, formula glyph or qualitative interpretation the reviewer must compare the actual rendered page with the cited material. Record those observations with precise locators. A passing check shows that the saved object matches a source-checked expectation. It does not verify that the expectation was extracted correctly or that every fact was covered.
 
 ## Verify the artifacts and write the result
 
@@ -39,5 +40,3 @@ A review record looks like this (insert the actual SHA-256 values):
 ```
 
 When required checks fail, the gate exits 2 and does not publish the candidate. Rebuild or re-export as warranted, preserve the verified artifacts, and report exact deficiencies if the attempt remains partial. Missing optional font-inventory tooling, geometry drift and suspected aspect-ratio issues remain review findings. The gate requires observations tied to the current export, and the Agent is responsible for producing honest review observations.
-
-For a single native chart plot with a flat category axis, use `chart_categories` and an ordered `expected` list of labels to verify category order independently of `chart_series`. For multi-plot, hierarchical or noncategorical charts compare the correct native data and rendered series/legend binding explicitly. Include a short `text` check for any qualifier whose absence would change the scientific meaning. Check critical rendered values, units and labels with `qa.pdf_anchors`. The [render checks](render.md#recover-missing-text-in-the-pdf) are in addition to checks on the editable deck.

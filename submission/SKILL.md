@@ -3,12 +3,12 @@ name: academic-ppt-template
 description: Build or adapt editable academic PowerPoint decks from research materials and a supplied template, with verified native inheritance, page-level evidence and rendered review.
 ---
 
-# Academic PowerPoint · v1.3
+# Academic PowerPoint · v1.2.1
 
 ## Read and plan
 
 1. Read the actual `/input/case.json`, task instructions, work order and source materials. Inventory the target template, starting deck if supplied, available fonts and render tools. Record audience, language, duration, exact page count and order, protected content, required visuals and output keys/types. Use `/app/work` for planning. Initialize a truthful `/app/output/result.json` with `case_id` and the contract's fields.
-2. Use [evidence and speaking order](references/evidence.md) to write the page-level claim, locators, uncertainty and notes into one `plan.json`. Inspect both decks with `python scripts/deck.py inspect FILE.pptx` when applicable. Use the following references to complete or revise the same plan. Use [source-to-slide checks](references/delivery.md) for pages carrying consequential quantities, units, figure references or scientific qualifiers. Keep source files read-only.
+2. Use [evidence and speaking order](references/evidence.md) to write the page-level claim, locators, uncertainty and notes into one `plan.json`. Inspect both decks with `python scripts/deck.py inspect FILE.pptx` when applicable. Use the following references to complete or revise the same plan. Use [source-to-slide checks](references/delivery.md) for pages carrying consequential quantities, units, figure references or scientific qualifiers. For a single native chart plot with a flat category axis, check the source category order alongside any checked series whose interpretation depends on that order. Keep source files read-only.
 
 | Reference | Trigger | Hand-off |
 |---|---|---|
@@ -22,7 +22,7 @@ description: Build or adapt editable academic PowerPoint decks from research mat
 ## Build, find issues and repair
 
 - Run `python scripts/deck.py build --template TEMPLATE.pptx --plan PLAN.json --output OUTPUT.pptx --report BUILD.json`. Add `--starting START.pptx` for a preserving edit or compatible rebind. Keep the first usable independent artifacts. Follow the work order and document any required rebuild or limits.
-- Run `python scripts/render.py OUTPUT.pptx --slides N --out RENDER_DIR`, then `python scripts/audit.py OUTPUT.pptx --plan PLAN.json --render RENDER_DIR/render.json --out AUDIT.json`. For preservation checks include `--starting START.pptx`. Different canvas sizes require an [explicit placement plan](references/template.md#preserve-objects-when-the-canvas-changes). If export fails, run the structural audit without `--render`. Read the build warnings and audit findings, then inspect every rendered page. For missing PDF text, use the probe and repair paths in [render recovery](references/render.md) before final review.
+- Run `python scripts/render.py OUTPUT.pptx --slides N --out RENDER_DIR`, then `python scripts/audit.py OUTPUT.pptx --plan PLAN.json --render RENDER_DIR/render.json --out AUDIT.json`. For preservation checks include `--starting START.pptx`. If export fails, run the structural audit without `--render`. Read the build warnings and audit findings, then inspect every rendered page.
 - On a reported or observed defect, record the page, element, observed result and issue. Return to the reference that owns the issue, update the plan, regenerate and recheck. Prioritize protected content, incorrect evidence, broken inheritance and missing visuals over styling polish. If an issue persists after a materially different repair, try another allowed layout or leave an explicit exception. Preserve exact case constraints and report only checks actually performed.
 
 ## Validate and deliver

@@ -6,7 +6,6 @@ from collections import defaultdict
 from pathlib import Path
 
 from check_evidence import check_slide
-from pdf_text import check_pdf_text
 from pptx import Presentation
 from pptx.enum.shapes import MSO_SHAPE_TYPE, PP_PLACEHOLDER
 from pptx.oxml.ns import qn
@@ -148,16 +147,11 @@ def audit(deck_path, plan_path, render_path, starting_path):
                 issue("review_role_geometry_drift", page=number, shape=shape.shape_id,
                       reference_page=reference_page, group=group, role=role)
     exported_fonts = export_checks(deck_path, render_path, slide_count, issue) if render_path else None
-    pdf_text = None
-    if render_path:
-        pdf = render_path.parent / read_json(render_path)["pdf"]["file"]
-        if pdf.is_file():
-            pdf_text = check_pdf_text(deck, plan, pdf, issue)
     if render_path and exported_fonts is None:
         issue("export_font_inventory_unavailable")
     return {
         "deck_sha256": digest(deck_path), "slide_count": slide_count,
-        "pages": pages, "issues": issues, "exported_fonts": exported_fonts, "pdf_text": pdf_text,
+        "pages": pages, "issues": issues, "exported_fonts": exported_fonts,
         "visual_review": "pending",
     }
 

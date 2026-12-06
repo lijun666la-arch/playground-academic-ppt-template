@@ -26,9 +26,3 @@ A UTF-8 plan has `case_id`, `slide_count` and ordered `pages`. Each page specifi
 ## Missing or incompatible placeholder
 
 For each page, use the chosen layout and the actual placeholder role/index from the inventory. If the expected slot is missing, look for a semantically equivalent slot in the same layout. If needed, choose a compatible layout in the target master and recalculate the neighboring boxes. Where the work order permits a local text box, give it an explicit `box` and `pt`, match the adjacent theme styling and report the fallback. For protected source objects, prefer an explicit `placeholder_map` or a permitted preserved local object. Confirm the required targets still exist after reopening the deck. Record the first usable choice and the reason rejected candidates were unsuitable.
-
-## Preserve objects when the canvas changes
-
-When case rules allow changing the slide canvas, use `canvas_mode: "explicit"` at plan root with `--starting`. Inspect the current and target slide boxes. Choose exactly one placement decision for every original top-level object on each page. Use its string shape ID under `move` to specify all four coordinates in inches, put its numeric shape ID in `keep_geometry` to preserve its box, or list its placeholder index in `inherit_geometry` to remeasure against a compatible target layout. The builder keeps the original slide objects and updates the canvas and master relationships. It rejects missing or conflicting decisions and out-of-canvas objects. Independently inspect groups, overlaps, notes, chart data and visual fidelity after rebind.
-
-For instance, on a wider canvas use the new title placeholder and move a chart horizontally while leaving its width and height unchanged. Use notes preservation explicitly where requested. When a protected object cannot fit, use the case's allowed reconstruction path or identify the exact limitation.

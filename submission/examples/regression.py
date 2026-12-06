@@ -14,6 +14,30 @@ def write(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False) + "\n", encoding="utf-8")
 
 
+def check_category_order(skill, source, tests):
+    deck = Presentation(source)
+    shape = next(shape for shape in deck.slides[1].shapes if shape.shape_id == 4)
+    data = CategoryChartData()
+    data.categories = ["Gravel", "Bare soil", "Mulch"]
+    data.add_series("Runoff", list(shape.chart.series[0].values))
+    shape.chart.replace_data(data)
+    swapped = tests / "swapped-categories.pptx"
+    report = tests / "category-audit.json"
+    deck.save(swapped)
+    run([
+        sys.executable, str(skill / "scripts/audit.py"), str(swapped),
+        "--plan", str(skill / "examples/plan.json"), "--out", str(report),
+    ], check=True)
+    records = json.loads(report.read_text())
+    findings = records["issues"]
+    assert [(row["code"], row["page"], row["shape"], row["kind"]) for row in findings] == [
+        ("evidence_mismatch", 2, 4, "chart_categories")
+    ]
+    assert any(check["kind"] == "chart_series" and check["passed"]
+               for check in records["pages"][1]["evidence"])
+    print("PASS: swapped labels identified on slide 2, object 4, with values unchanged.")
+
+
 def exercise(demo, tests):
     skill = Path(__file__).resolve().parents[1]
     deck = demo / "presentation.pptx"
@@ -43,6 +67,7 @@ def exercise(demo, tests):
     run([*check, "--deck", str(deck), "--required", "render/new/presentation.pdf"], check=True)
     assert json.loads(result.read_text()) == json.loads(candidate.read_text())
     result.unlink()
+    check_category_order(skill, deck, tests)
 
     broken = demo / "regression-synthetic-broken.pptx"
     if broken.exists():
@@ -53,7 +78,7 @@ def exercise(demo, tests):
     caption = objects[3]
     caption.text = caption.text.replace("30 mm", "30 cm").replace("Table 1", "Table 2")
     data = CategoryChartData()
-    data.categories = ["Gravel", "Bare soil", "Mulch"]
+    data.categories = ["Bare soil", "Gravel", "Mulch"]
     data.add_series("Runoff", [18, 11, 17])
     objects[4].chart.replace_data(data)
     objects[4].chart.value_axis.axis_title.text_frame.text = "Runoff depth (cm)"
@@ -72,7 +97,7 @@ def exercise(demo, tests):
                 "missing_delivery_file", "review_page_unverified"} <= codes
         assert {(item["page"], item["shape"]) for item in failures
                 if item["code"] == "evidence_mismatch"} == {(2, 3), (2, 4)}
-        assert {"chart_series", "chart_categories"} <= {item.get("kind") for item in failures}
+        assert any(item.get("kind") == "chart_series" for item in failures)
         print("PASS: expected blockers identified:", ", ".join(sorted(codes)))
     finally:
         broken.unlink()

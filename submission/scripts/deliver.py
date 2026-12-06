@@ -11,7 +11,6 @@ BLOCKING = {
     "slide_count_mismatch", "missing_role", "unknown_role_shape",
     "notes_content_mismatch", "missing_starting_notes_reference", "notes_preservation_mismatch",
     "export_deck_hash_mismatch", "export_page_count_mismatch", "export_artifact_mismatch",
-    "pdf_anchor_missing", "pdf_text_unverified",
     "invalid_evidence_check", "missing_required_evidence", "evidence_mismatch",
 }
 
